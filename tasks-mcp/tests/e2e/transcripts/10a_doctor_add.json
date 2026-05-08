@@ -1,0 +1,23 @@
+{
+  "tool": "add_task",
+  "args": {
+    "title": "Doctor visit",
+    "user_id": "alice"
+  },
+  "response": {
+    "ok": true,
+    "data": {
+      "task_id": "3f3fdd58-c8fd-4746-8319-7174ef60acbd",
+      "user_id": "alice",
+      "title": "Doctor visit",
+      "description": null,
+      "status": "open",
+      "due_at": null,
+      "created_at": "2026-05-08T15:53:32.133736Z",
+      "completed_at": null,
+      "reminder_id": null,
+      "booking_id": null,
+      "idempotency_key": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "tool": "book_time_for_task",
+  "args": {
+    "task_ref": "Doctor visit",
+    "start": "2026-05-12T10:00:00Z",
+    "end": "2026-05-12T11:00:00Z",
+    "remind_minutes_before": 30,
+    "user_id": "alice"
+  },
+  "response": {
+    "ok": true,
+    "data": {
+      "task_id": "3f3fdd58-c8fd-4746-8319-7174ef60acbd",
+      "user_id": "alice",
+      "title": "Doctor visit",
+      "description": null,
+      "status": "open",
+      "due_at": null,
+      "created_at": "2026-05-08T15:53:32.133736Z",
+      "completed_at": null,
+      "reminder_id": "f24bdde9-96b0-418f-a1f1-4880b987d7d7",
+      "booking_id": "d0441155-d557-44f3-b35c-32b73eefd34f",
+      "idempotency_key": null
+    }
+  }
+}

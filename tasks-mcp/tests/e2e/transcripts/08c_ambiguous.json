@@ -1,0 +1,26 @@
+{
+  "tool": "complete_task",
+  "args": {
+    "task_ref": "milk",
+    "user_id": "alice"
+  },
+  "response": {
+    "ok": false,
+    "error": {
+      "code": "ambiguous_ref",
+      "message": "multiple tasks match 'milk'",
+      "details": {
+        "candidates": [
+          {
+            "task_id": "636a9b23-8074-474c-b125-a8d2f1a2c87b",
+            "title": "Buy milk"
+          },
+          {
+            "task_id": "3eb5cce9-2682-4b37-b488-c19b0a3f73e4",
+            "title": "Buy milkshake"
+          }
+        ]
+      }
+    }
+  }
+}

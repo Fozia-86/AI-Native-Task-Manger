@@ -1,0 +1,24 @@
+{
+  "tool": "my_tasks",
+  "args": {
+    "user_id": "bob"
+  },
+  "response": {
+    "ok": true,
+    "data": [
+      {
+        "task_id": "ba78a924-4a2c-4da3-b44f-f39c14281ceb",
+        "user_id": "bob",
+        "title": "Bob private",
+        "description": null,
+        "status": "open",
+        "due_at": null,
+        "created_at": "2026-05-08T15:53:31.490545Z",
+        "completed_at": null,
+        "reminder_id": null,
+        "booking_id": null,
+        "idempotency_key": null
+      }
+    ]
+  }
+}

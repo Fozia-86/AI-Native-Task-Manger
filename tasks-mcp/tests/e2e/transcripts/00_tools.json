@@ -1,0 +1,11 @@
+{
+  "tools": [
+    "add_task",
+    "book_time_for_task",
+    "cancel_task",
+    "complete_task",
+    "my_tasks",
+    "reschedule_task",
+    "snooze_task"
+  ]
+}

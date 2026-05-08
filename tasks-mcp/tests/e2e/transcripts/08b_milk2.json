@@ -1,0 +1,23 @@
+{
+  "tool": "add_task",
+  "args": {
+    "title": "Buy milkshake",
+    "user_id": "alice"
+  },
+  "response": {
+    "ok": true,
+    "data": {
+      "task_id": "3eb5cce9-2682-4b37-b488-c19b0a3f73e4",
+      "user_id": "alice",
+      "title": "Buy milkshake",
+      "description": null,
+      "status": "open",
+      "due_at": null,
+      "created_at": "2026-05-08T15:53:31.876992Z",
+      "completed_at": null,
+      "reminder_id": null,
+      "booking_id": null,
+      "idempotency_key": null
+    }
+  }
+}

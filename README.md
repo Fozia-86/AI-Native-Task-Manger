@@ -18,7 +18,7 @@ An AI-native task manager built as a small set of cooperating agents. Talk to it
 Four agents, each with one job, talking only over public APIs:
 
 | Agent | Role |
-|---|---|
+| --- | --- |
 | 🗂️ **Tasks Manager** | The front door. Interprets requests and routes them. |
 | 📅 **Appointment Booking** | Parses scheduling intents and stores bookings. |
 | 🔌 **Tasks MCP** | Source of truth for task state. Owns the database. |
@@ -36,6 +36,7 @@ For the full agent contracts and interaction flow, read [AGENTS.md](./AGENTS.md#
 
 - **Python 3.12+**
 - [**uv**](https://docs.astral.sh/uv/) — our package and environment manager. Install once:
+
   ```bash
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
@@ -53,7 +54,7 @@ uv run pytest
 ### Common commands
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Install / sync deps | `uv sync` |
 | Add a runtime dep | `uv add <pkg>` |
 | Add a dev-only dep | `uv add --dev <pkg>` |
