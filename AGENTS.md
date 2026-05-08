@@ -39,6 +39,19 @@ Agents communicate over well-defined APIs. The Tasks Manager is the entry point;
 
 ---
 
+## 🧰 Tech Stack — Defaults
+
+These are the default choices for new code in this repository. Deviations require justification in the PR.
+
+- **Language:** Python **3.12+**. Use modern syntax (PEP 604 unions, `match`, `typing` generics) and type hints on all public functions.
+- **Package & environment manager:** [`uv`](https://docs.astral.sh/uv/). Use `uv` for dependency resolution, virtualenvs, lockfiles, and script running — not `pip`, `poetry`, `pipenv`, or `conda`.
+  - Install deps: `uv sync`
+  - Add a dep: `uv add <pkg>` (use `uv add --dev` for dev-only)
+  - Run a command in the project env: `uv run <cmd>` (e.g., `uv run pytest`)
+  - Lockfile (`uv.lock`) is committed and authoritative.
+
+---
+
 ## 🛠️ How We Work — Engineering Principles
 
 These principles are non-negotiable. They apply to every change, every agent, every PR.
@@ -80,6 +93,73 @@ These principles are non-negotiable. They apply to every change, every agent, ev
 - Every agent emits structured logs, metrics, and traces for its public operations.
 - Errors carry enough context to diagnose without reproducing.
 - No "print and pray" — if it's worth logging in development, it's worth structuring for production.
+
+### 7. Always Verify What You Are Doing
+
+- Never assume — confirm. Read the file before editing it; run the test before claiming it passes; check the API response before depending on its shape.
+- Verify state at every boundary: before a destructive action, after a tool call, before reporting work as complete.
+- If a memory, doc, or prior assumption names a file, function, or flag, grep for it before relying on it. Stale references are a primary source of bugs.
+- Reproduce bugs locally before fixing; reproduce fixes locally before merging.
+- "It should work" is not verification. Show the passing test, the green build, the correct output.
+
+---
+
+## 🧪 Creator Workflow — Working Effectively with AI Agents
+
+Adapted from the [Panaversity Agent Factory creator-workflow lesson](https://agentfactory.panaversity.org/docs/General-Agents-Foundations/general-agents/creator-workflow). These practices govern how humans collaborate with AI agents (Claude Code and similar) on this codebase.
+
+### Context Discipline
+
+- **Context is the constraint.** An agent's context window fills fast and quality degrades as it fills. Treat context as the scarcest resource.
+- **Clear between unrelated tasks.** Use `/clear` (or restart the session) when switching workstreams. Don't accumulate kitchen-sink conversations.
+- **Abandon confused sessions.** After 2 failed corrections on the same issue, restart with a refined prompt rather than continuing to iterate.
+- **Scope investigations narrowly.** Open-ended "investigate everything" queries waste context. Delegate exploratory research to subagents with isolated contexts.
+
+### Plan Before You Execute
+
+- **Plan Mode is mandatory for non-trivial work.** Iterate on the plan until alignment is solid, then switch to execution.
+- **Reduce ambiguity in prompts.** Spell out constraints, audience, and success criteria. Vague requests produce vague results.
+- **Describe outcomes, not solutions.** Give the agent the problem and the constraints; let it discover the approach.
+
+### Verification Infrastructure
+
+- **Give the agent a way to verify its work** — CLI commands, tests, browser checks, MCP integrations. Quality emerges from feedback loops, not hope.
+- **Claude-reviews-Claude.** Implementation in one session, critical review in a fresh session. The reviewer catches blind spots the writer missed.
+- **Challenge prompts.** Use targeted challenges like "poke holes in this plan", "grill me on these changes", "challenge every claim" to surface overlooked risks.
+- **Use verification subagents** for code simplification, end-to-end testing, build validation, and architecture review.
+
+### Self-Evolving Documentation
+
+- **After every correction, update CLAUDE.md / AGENTS.md** so the same mistake isn't repeated. Mistakes become permanent institutional memory.
+- **Commit-checked rules.** AGENTS.md and CLAUDE.md live in git; the whole team contributes corrections during code review.
+- **Prune ruthlessly.** Remove rules for behaviors the agent already performs correctly. Bloat reduces effectiveness.
+- **Maintain a notes folder** per project, updated after every PR, referenced from CLAUDE.md.
+
+### Skills, Subagents, and MCP — Use the Right Extension Point
+
+- **If you do something more than once a day, turn it into a skill.** Reusable assets beat re-prompting.
+- **Prefer agent skills and MCP servers over ad-hoc prompt engineering** (already required by §2 Read the Docs First — restated here for emphasis).
+- **Delegate parallelizable work to subagents.** Append "use subagents" to requests that fan out (e.g., search across multiple modules).
+- **Build portable skills** stored at the user level or in a shared skills repo, reusable across projects.
+
+### Permissions & Safety
+
+- **Pre-allow safe commands via `/permissions`** (build, test, typecheck, format) rather than disabling permission checks wholesale.
+- **Never use `--dangerously-skip-permissions`** for routine work. Share allowed-command lists in `.claude/settings.json` so the team maintains consistent safety boundaries.
+
+### Recovery & Iteration
+
+- **Stop early.** Press Esc the moment an agent goes off-track; redirect with new instructions instead of letting it complete a wrong action.
+- **Use `/rewind` checkpoints** as reversible experiments.
+- **"Scrap and redo elegantly."** After a mediocre result, ask the agent to rebuild with everything it now knows — accumulated context often unlocks a cleaner solution.
+
+### Operational Principles (Five)
+
+1. **Context is the constraint** — every practice traces back to preventing context pollution.
+2. **Parallelization over optimization** — multiple focused sessions outperform one overloaded session.
+3. **Plan Mode discipline** — planning is foundational, not optional.
+4. **Self-evolving documentation** — each mistake becomes permanent institutional memory.
+5. **Verification infrastructure** — quality emerges from feedback loops and tool validation, never hope.
 
 ---
 
