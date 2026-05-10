@@ -161,7 +161,7 @@ the agent boundary aligned with user goals (§Modular Agents) while leaving
 the storage layer easy to swap (in-memory → real DB) behind a single
 adapter (§Explicit Contracts).
 
-```
+```text
 LLM → intent tool (add_task, reschedule_task, …)
         → TaskStore (create, get, update, delete)        ← swappable
         → Notifications side effect (schedule/cancel)    ← in-process v1
